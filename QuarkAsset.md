@@ -1,1 +1,0 @@
-CosmosFramework QuarkAsset
