@@ -4,8 +4,6 @@
  ## 框架模块生命周期
    * 内置生命周期函数，此生命周期可参考Unity的MONO生命周期。需要注意，此内置生命周期适用于原生模块与自定义模块，相对于Unity生命周期是独立的。生命周期优先级依次为：
    OnInitialization -> OnActive -> OnPreparatory -> OnFixRefresh -> OnRefresh -> OnLateRefresh -> OnDeactive -> OnTermination
-到"xxxxx 
-   is OnPreparatory"debug日志，则项目启动成功。"PrintModulePreparatory"按钮可选开启，此按钮主要用于查看模块启动是否成功。
  ## 编写自定义模块
    * 在CosmosFramework中，模块的定义命名规则为"xxxManager"，表示为指定模块的管理器。模块由两部分组成，分别为模块接口与模块实现类。模块接口用于开放给外部调用，模块实现类用于内部具体逻辑实现，但并不开放给外部调用。
    * 自定义模块实现：
