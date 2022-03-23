@@ -28,7 +28,8 @@
    - ClearOutputFolders：默认勾选。在Build AB之前清空旧的生成目录。
    - CopyToStreamingAssets：AB构建完成后，将构建完成的AB拷贝到StreamingAssets目录。
    - Build按钮：对AB进行构建。
-   - AssetBundle：QuarkDatasetBuilder中，示例图中，Audio，Material，Model，Photo...等文件夹在Build之后成为一个AB文件。AB之间的依赖关系由Quark自动处理。因此颗粒度需要用户自主控制。
+   - UseOffsetEncryption：使用偏移加密。点击后，AB打包时会自动对包体进行位移，以达到加密的效果。
+   - 注意：QuarkDatasetBuilder中，示例图中，Audio，Material，Model，Photo...等文件夹在Build之后成为一个AB文件。AB之间的依赖关系由Quark自动处理。因此颗粒度需要用户自主控制。
 
 ## Quark在Runtime使用
   ### ![](https://github.com/DonnYep/CosmosFramework/blob/V1.1/Images/Quark/QuarkConfig-AssetDatabase.png)
@@ -38,7 +39,7 @@
   #### BuiltAssetBundle模式
   - 当AB在本地StreamingAssets目录下时，则可将QuarkBuildPath选中为StreamingAssets。
   - 当AB在网络端，需要测试下载时，将QuarkBuildPath选择为URL，并填入URL地址。下载到的路径分为沙盒路径与自定义路径，沙盒路径可添加相对地址。自定义路径需要传入绝地地址。移动端建议使用沙盒路径。
-  - AESKey目前未支持！
+  - Quark选用了偏移加密。此加密方案具有官方API直接支持，性能好的优势。此方案防小白不防大神。
 
 ## Quark配合CosmosFramework框架中的Resource模块使用
   - 请参考案例部分的QuarkLoader。
