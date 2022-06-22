@@ -8,7 +8,7 @@
    ### Quark编辑器面板
    ### QuarkDatasetBuilder面板
    #### QuarkDatasetBuilder
-   ![](Images/Quark/QuarkBuilder-AssetDataset-AB.png) 
+   ![](https://github.com/DonnYep/CosmosFramework/tree/V1.3/Images/QuarkQuarkBuilder-AssetDataset-AB.png) 
    - 此Tab用于Editor模式，在不打包AB的情况下，快速构建资源加载。
    - CreateDataset按钮：当本地不存在QuarkAssetDataset这个ScriptableObject文件对象时，点击会自动生成。此SO是用于Editor资源加载、AB构建的凭证文件。
    - UnderAssetsDirectory按钮：勾选此按钮，则会将Asset目录下的所有文件都作为资源加载的目标。AB打包时会根据Asset下的根目录结构进行AB分包处理。
@@ -21,7 +21,7 @@
    - 删除文件夹：选中目标文件夹，邮件，弹出菜单，删除。
    ### AssetBundleBuilder面板
    #### AssetBundleBuilder
-   ![](Images/Quark/QuarkBuilder-AssetBundle-AB.png)
+   ![](https://github.com/DonnYep/CosmosFramework/tree/V1.3/Images/Quark/QuarkBuilder-AssetBundle-AB.png)
    - BuildTarget：AB打包的目标平台。
    - OutputPath：AB打包的输出路径。输出路径与Assets文件夹目录相同级别，为AB打包后，资源输出的地址。
    - WithoutManifest：默认勾选。不勾选则会生成每个AB所对应的Manifest文件。由于Quark已经做了AB关联处理，因此在实际应用时不需要生成Manifest。
@@ -32,7 +32,7 @@
    - 注意：QuarkDatasetBuilder中，示例图中，Audio，Material，Model，Photo...等文件夹在Build之后成为一个AB文件。AB之间的依赖关系由Quark自动处理。因此颗粒度需要用户自主控制。
 
 ## Quark在Runtime使用
-  ### ![](Images/Quark/QuarkConfig-AssetDatabase.png)
+  ### ![](https://github.com/DonnYep/CosmosFramework/tree/V1.3/Images/Quark/QuarkConfig-AssetDatabase.png)
   #### Runtime模式请使用QuarkResources类进行加载。
   #### AssetDatabase模式
   - 在游戏入口处添加QuarkConfig脚本。Editor模式使用AssetDatabase模式，将构建好的文件拖入QuarkAssetDataset中，运行Unity即可进行加载。
