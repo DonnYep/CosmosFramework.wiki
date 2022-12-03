@@ -44,18 +44,3 @@
         public static IMyManager MyManager { get { return GetModule<IMyManager>(); } }
     }
 ```
-## 模块实例
-* 框架允许每个模块都拥有各自对应的Instance实例对象。实例对象会在模块启动后，挂载于"DontDestroyOnLoad"场景中的"GameRoot"节点下。以UI模块为例，UI模块的实例对象名为"IUIManager-->>Instance"。UI模块生成的UIPanel都挂载于"IUIManager-->>Instance"之下。
-* 框架原生模块实例在"CosmosModuleExtensions"脚本中。
-* 编写自定义的模块实例：
-```csharp
-public static class MyModuleExtensions//自定义一个静态扩展类
-{
-    //使用扩展方法对指定需要Instance实例对象的模块接口进行覆写。
-    public static GameObject Instance(this IMyManager audioManager)
-    {
-        //注意，由于模块只有接口是开放的，因此覆写时应使用模块的接口而非模块的类！
-        return MonoGameManager.Instance.GetModuleInstance<IMyManager>();
-    }
-}
-```
