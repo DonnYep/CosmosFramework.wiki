@@ -15,7 +15,8 @@ This release is **not backward compatible**:
 - **Entity contract**: `ShowEntity<T>(entityName)`; new `RegisterLogicEntity<T>` and `PauseEntityGroup`;
 - **Module system**: `[Module]` defaults to priority `10000`, built-ins occupy `100~1300`, duplicate contracts fail at startup;
 - **Module access**: `GetModule<T>()` throws when missing; use `TryGetModule<T>()` for optional modules;
-- **Network**: old awaiter types removed; use `ConnectAsync` / `ReceiveDataAsync` / `WaitDisconnectedAsync`.
+- **Network**: old awaiter types removed; use `ConnectAsync` / `ReceiveDataAsync` / `WaitDisconnectedAsync`;
+- **Event is reactive now**: `AddEvent` / `RemoveEvent` / `Dispatch` removed; use `Subscribe` (returns `IDisposable`) / `Publish` / `Observe`, with `Runtime/Base/Reactive` as the foundation.
 
 ## Quick start
 

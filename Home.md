@@ -16,6 +16,7 @@ CosmosFramework 是一款中轻量级 Unity 开发框架：统一模块生命周
 | [内置模块](Built-in-Modules) | 13 个模块的定位、核心 API 与最小示例 |
 | [工具类](Utilities) | 15 个静态工具分册与常用 API |
 | [基础底座](Foundation) | 数据结构、异步、池、单例、扩展方法 |
+| [响应式](Reactive) | Subject / ReactiveProperty / 操作符 / 组合释放 |
 | [架构与集成](Architecture-and-Integration) | LiteMVC / PureMVC、资源 Provider、编辑器工具 |
 | [常见问题](FAQ) | 启动报错、模块取不到、界面无父节点、网络 await 超时等 |
 | [English](English) | English overview |
@@ -28,7 +29,8 @@ CosmosFramework 是一款中轻量级 Unity 开发框架：统一模块生命周
 - **Entity 契约调整**：`ShowEntity<T>(entityName)`；新增 `RegisterLogicEntity<T>`、`PauseEntityGroup`；
 - **模块系统**：`[Module]` 默认优先级 `10000`，内置模块占 `100~1300`，重复契约启动报错；
 - **取模块**：`GetModule<T>()` 未注册即抛异常，可选模块用 `TryGetModule<T>()`；
-- **网络**：旧 awaiter 类型删除，改用 `ConnectAsync` / `ReceiveDataAsync` / `WaitDisconnectedAsync`。
+- **网络**：旧 awaiter 类型删除，改用 `ConnectAsync` / `ReceiveDataAsync` / `WaitDisconnectedAsync`；
+- **Event 改为 reactive**：`AddEvent` / `RemoveEvent` / `Dispatch` 删除，改用 `Subscribe`（返回 `IDisposable`）/ `Publish` / `Observe`，并新增 `Runtime/Base/Reactive` 响应式基座。
 
 完整清单：[README 破坏性更新](https://github.com/DonnYep/CosmosFramework#%E7%A0%B4%E5%9D%8F%E6%80%A7%E6%9B%B4%E6%96%B0)。
 
@@ -41,5 +43,6 @@ CosmosFramework 是一款中轻量级 Unity 开发框架：统一模块生命周
 ## 相关链接
 
 - 仓库：https://github.com/DonnYep/CosmosFramework
+- Hydrogen（TCP 库）：https://github.com/DonnYep/Hydrogen
 - 示例：`Assets/Examples/`
 - Issues：https://github.com/DonnYep/CosmosFramework/issues

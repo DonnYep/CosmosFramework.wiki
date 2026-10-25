@@ -4,9 +4,9 @@
 
 ---
 
-## Event（事件中心）
+## Event（响应式事件中心）
 
-契约 `IEventManager`；参数继承 `GameEventArgs`。
+契约 `IEventManager`；参数继承 `GameEventArgs`。`Subscribe` 返回 `IDisposable`，`Observe<T>()` 可接操作符。
 
 ```csharp
 public class LoginEventArgs : GameEventArgs
@@ -15,12 +15,18 @@ public class LoginEventArgs : GameEventArgs
     public override void Release() { Account = null; }
 }
 
-CosmosEntry.EventManager.AddEvent<LoginEventArgs>(OnLogin);
-CosmosEntry.EventManager.Dispatch(new LoginEventArgs { Account = "a" });
-CosmosEntry.EventManager.RemoveEvent<LoginEventArgs>(OnLogin);
+var subscription = CosmosEntry.EventManager.Subscribe<LoginEventArgs>(OnLogin);
+CosmosEntry.EventManager.Publish(new LoginEventArgs { Account = "a" });
+subscription.Dispose();     // 退订
+
+// 事件流 + 操作符
+CosmosEntry.EventManager.Observe<LoginEventArgs>()
+    .Where(args => !string.IsNullOrEmpty(args.Account))
+    .Subscribe(OnLogin);
 ```
 
-API：`AddEvent<T>` / `RemoveEvent<T>` / `RemoveAllEvents<T>` / `Dispatch<T>` / `HasEvent<T>` / `EventCount`。
+API：`Subscribe<T>` / `Publish<T>` / `Observe<T>` / `HasEvent<T>` / `GetEventInfo<T>` / `RemoveAllEvents`。
+响应式基座见 [响应式](Reactive)。
 
 ---
 
